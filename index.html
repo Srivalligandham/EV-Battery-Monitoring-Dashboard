@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EV Battery Monitoring Research Dashboard</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1220;color:#e5e7eb;font-family:Arial,sans-serif;line-height:1.6}
@@ -40,12 +40,11 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 @media print{body{background:white;color:#111}section{break-inside:avoid;background:white;color:#111;border:1px solid #bbb}nav{display:none}.metric,.chart{background:white;color:#111}.metric strong{color:#047857}}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>EV BATTERY MONITORING SYSTEM</h1>
-<p>VERSION 1 TO VERSION 4 | RESEARCH RESULTS DASHBOARD</p>
+<p>VERSION 1 TO VERSION 5 | RESEARCH RESULTS DASHBOARD</p>
 <span class="tag">ARM CORTEX-M4 · QEMU · EXPERIMENTAL EVALUATION</span>
 </header>
 
@@ -55,6 +54,7 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 <a href="#v2">Version 2</a>
 <a href="#v3">Version 3</a>
 <a href="#v4">Version 4</a>
+<a href="#v5">Version 5</a>
 <a href="#graphs1">V1 Graphs</a>
 <a href="#graphs2">V2 Graphs</a>
 <a href="#graphs4">V4 Graphs</a>
@@ -63,28 +63,26 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 
 <main>
 
-<!-- RESEARCH OVERVIEW -->
 <section id="overview">
 <h2>Research Overview</h2>
 <p>
 This dashboard presents the development and experimental evaluation of
-an EV battery monitoring and early fault detection system. Four versions
+an EV battery monitoring and early fault detection system. Five versions
 were developed to study battery parameter monitoring, state of charge
-calculation, noise filtering, risk assessment and adaptive reporting.
+calculation, noise filtering, risk assessment and adaptive sampling.
 </p>
-
 <div class="cards">
-<div class="metric"><strong>4</strong><span>Research versions</span></div>
+<div class="metric"><strong>5</strong><span>Research versions</span></div>
 <div class="metric"><strong>8</strong><span>Version 1 samples</span></div>
 <div class="metric"><strong>12</strong><span>Version 2 samples</span></div>
 <div class="metric"><strong>24</strong><span>Version 3 samples</span></div>
 <div class="metric"><strong>3600</strong><span>Version 4 samples</span></div>
+<div class="metric"><strong>67.64%</strong><span>V5 mean sample reduction</span></div>
 <div class="metric"><strong>50 Ah</strong><span>Configured battery capacity</span></div>
 </div>
-
 <p class="muted">
 V1–V3 use predefined simulated inputs. V3 firmware is executed in QEMU.
-V4 is an offline Python-based synthetic-data evaluation.
+V4 and V5 are offline Python-based synthetic-data evaluations.
 </p>
 </section>
 
@@ -92,21 +90,16 @@ V4 is an offline Python-based synthetic-data evaluation.
 <section id="v1">
 <h2>01. Version 1 — Basic Battery Monitoring</h2>
 <p class="muted">Basic threshold-based battery monitoring · 8 samples</p>
-
 <div class="cards">
 <div class="metric"><strong>8</strong><span>Total samples</span></div>
 <div class="metric"><strong>100%</strong><span>Final SOC</span></div>
 <div class="metric"><strong>96%</strong><span>Configured SOH</span></div>
 <div class="metric"><strong>10 / 2</strong><span>Reporting intervals</span></div>
 </div>
-
 <h3>Sample-by-sample output</h3>
 <div class="table-wrap">
 <table>
-<thead><tr>
-<th>Sample</th><th>Time</th><th>Voltage</th><th>Current</th>
-<th>Temp.</th><th>SOC</th><th>SOH</th><th>Warning</th><th>Fault</th><th>Interval</th>
-</tr></thead>
+<thead><tr><th>Sample</th><th>Time</th><th>Voltage</th><th>Current</th><th>Temp.</th><th>SOC</th><th>SOH</th><th>Warning</th><th>Fault</th><th>Interval</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>0</td><td>48</td><td>12</td><td>32</td><td>53%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>10</td></tr>
 <tr><td>2</td><td>10</td><td>46</td><td>12</td><td>35</td><td>40%</td><td>96%</td><td>TEMPERATURE RISE DETECTED</td><td>NO FAULT</td><td>2</td></tr>
@@ -119,7 +112,6 @@ V4 is an offline Python-based synthetic-data evaluation.
 </tbody>
 </table>
 </div>
-
 <h3>Fault detection thresholds</h3>
 <table>
 <tr><th>Parameter</th><th>Condition</th><th>Fault</th></tr>
@@ -134,21 +126,16 @@ V4 is an offline Python-based synthetic-data evaluation.
 <section id="v2">
 <h2>02. Version 2 — Risk-Based Adaptive Monitoring</h2>
 <p class="muted">Median filtering, Coulomb counting and risk-based reporting · 12 samples</p>
-
 <div class="cards">
 <div class="metric"><strong>12</strong><span>Total samples</span></div>
 <div class="metric"><strong>47%</strong><span>Final SOC</span></div>
 <div class="metric"><strong>90%</strong><span>Supplied capacity ratio</span></div>
 <div class="metric"><strong>50 Ah</strong><span>Rated capacity</span></div>
 </div>
-
 <h3>Sample-by-sample output</h3>
 <div class="table-wrap">
 <table>
-<thead><tr>
-<th>Sample</th><th>Time</th><th>Voltage</th><th>Current</th>
-<th>Temp.</th><th>SOC</th><th>SOH*</th><th>Warning</th><th>Fault</th><th>Risk</th><th>Interval</th>
-</tr></thead>
+<thead><tr><th>Sample</th><th>Time</th><th>Voltage</th><th>Current</th><th>Temp.</th><th>SOC</th><th>SOH*</th><th>Warning</th><th>Fault</th><th>Risk</th><th>Interval</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>0</td><td>48</td><td>12</td><td>32</td><td>80%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>LOW</td><td>10</td></tr>
 <tr><td>2</td><td>10</td><td>47</td><td>12</td><td>33</td><td>76%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>LOW</td><td>10</td></tr>
@@ -165,7 +152,6 @@ V4 is an offline Python-based synthetic-data evaluation.
 </tbody>
 </table>
 </div>
-
 <h3>Original Version 2 adaptive reporting intervals</h3>
 <p class="muted">Intervals recorded in the original 12-sample V2 run.</p>
 <table>
@@ -175,7 +161,6 @@ V4 is an offline Python-based synthetic-data evaluation.
 <tr><td>High</td><td>4–5</td><td>2 minutes</td></tr>
 <tr><td>Critical</td><td>≥ 6</td><td>1 minute</td></tr>
 </table>
-
 <h3>Updated V2 risk-score experiment — score weights</h3>
 <table>
 <tr><th>Condition</th><th>Risk-score contribution</th></tr>
@@ -186,7 +171,6 @@ V4 is an offline Python-based synthetic-data evaluation.
 <tr><td>Current &gt; 25 A</td><td>+6</td></tr>
 <tr><td>Voltage &gt; 55 V</td><td>+6</td></tr>
 </table>
-
 <h3>Updated V2 risk-score adaptive sampling intervals</h3>
 <table>
 <tr><th>Risk score</th><th>Sampling interval</th></tr>
@@ -195,7 +179,6 @@ V4 is an offline Python-based synthetic-data evaluation.
 <tr><td>4–5</td><td>2 seconds</td></tr>
 <tr><td>≥ 6</td><td>1 second</td></tr>
 </table>
-
 <div class="note">
 The updated risk-score experiment uses seconds, whereas the original V2
 12-sample table above reports its earlier intervals in minutes. These are
@@ -203,14 +186,12 @@ separate experimental configurations. The weights and thresholds are
 experimental design choices and require validation using real battery data
 and hardware before any safety-related use.
 </div>
-
 <ul>
 <li>Median-of-three filtering.</li>
 <li>Coulomb-counting SOC calculation.</li>
 <li>Risk-score-based adaptive reporting.</li>
 <li>Voltage, current and temperature fault detection.</li>
 </ul>
-
 <p class="muted">*The SOH values shown are supplied capacity-ratio values, not independently estimated battery health.</p>
 </section>
 
@@ -218,14 +199,12 @@ and hardware before any safety-related use.
 <section id="v3">
 <h2>03. Version 3 — Embedded C Implementation Using QEMU</h2>
 <p class="muted">ARM Cortex-M4 MPS2-AN386 firmware execution · 24 samples</p>
-
 <div class="cards">
 <div class="metric"><strong>24</strong><span>Total samples</span></div>
 <div class="metric"><strong>79.790%</strong><span>Final SOC</span></div>
 <div class="metric"><strong>50 Ah</strong><span>Configured capacity</span></div>
 <div class="metric"><strong>1 s</strong><span>Monitoring step</span></div>
 </div>
-
 <h3>Implementation details</h3>
 <table>
 <tr><th>Feature</th><th>Implementation</th></tr>
@@ -238,7 +217,6 @@ and hardware before any safety-related use.
 <tr><td>SOC calculation</td><td>Coulomb counting</td></tr>
 <tr><td>SOH estimation</td><td>Not implemented</td></tr>
 </table>
-
 <h3>Key features</h3>
 <ul>
 <li>Embedded C-based battery monitoring.</li>
@@ -247,10 +225,11 @@ and hardware before any safety-related use.
 <li>Median filtering and adaptive reporting.</li>
 <li>Risk-based fault monitoring.</li>
 </ul>
-
 <div class="note">
 The QEMU execution demonstrates firmware operation in a virtual platform.
-It does not represent physical battery or hardware testing.
+It does not represent physical battery or hardware testing. The V3 interval
+values are reporting recommendations; the input samples were acquired at
+a fixed one-second step.
 </div>
 </section>
 
@@ -258,14 +237,12 @@ It does not represent physical battery or hardware testing.
 <section id="v4">
 <h2>04. Version 4 — Extended Experimental Evaluation</h2>
 <p class="muted">One-hour synthetic dataset · Offline Python evaluation · 3600 samples</p>
-
 <div class="cards">
 <div class="metric"><strong>3600</strong><span>Total samples</span></div>
 <div class="metric"><strong>1 hour</strong><span>Dataset duration</span></div>
 <div class="metric"><strong>1 second</strong><span>Sampling interval</span></div>
 <div class="metric"><strong>80%</strong><span>Initial SOC</span></div>
 </div>
-
 <h3>Dataset configuration</h3>
 <table>
 <tr><th>Condition</th><th>Samples</th></tr>
@@ -275,7 +252,6 @@ It does not represent physical battery or hardware testing.
 <tr><td>High-temperature fault</td><td>300</td></tr>
 <tr><th>Total</th><th>3600</th></tr>
 </table>
-
 <h3>Filtering performance — RMSE</h3>
 <table>
 <tr><th>Parameter</th><th>Raw RMSE</th><th>Centred median RMSE</th><th>Causal median RMSE</th></tr>
@@ -283,20 +259,17 @@ It does not represent physical battery or hardware testing.
 <tr><td>Current (A)</td><td>0.20163</td><td>0.13280</td><td>0.42495</td></tr>
 <tr><td>Temperature (°C)</td><td>0.30202</td><td>0.20435</td><td>0.83920</td></tr>
 </table>
-
 <div class="note">
 Centred median filtering uses future samples and is intended for offline
 analysis. Causal median filtering uses current and previous samples and
 is suitable for real-time processing, although it can introduce transition delay.
 </div>
-
 <h3>Fault detection performance</h3>
 <table>
 <tr><th>Method</th><th>True positives</th><th>False positives</th><th>False negatives</th><th>Detection delay</th></tr>
 <tr><td>Raw data</td><td>300</td><td>0</td><td>0</td><td>0 s</td></tr>
 <tr><td>Causal filtered data</td><td>299</td><td>1</td><td>1</td><td>1 s</td></tr>
 </table>
-
 <h3>SOC estimation results</h3>
 <table>
 <tr><th>Evaluation metric</th><th>Result</th></tr>
@@ -306,7 +279,6 @@ is suitable for real-time processing, although it can introduce transition delay
 <tr><td>SOC MAE</td><td>0.002354 percentage points</td></tr>
 <tr><td>Maximum absolute error</td><td>0.006812 percentage points</td></tr>
 </table>
-
 <div class="note">
 Version 4 uses synthetic data and offline Python experiments. The SOC
 comparison uses simulated reference current and noisy measured current;
@@ -314,9 +286,75 @@ it is not independent validation using a physical battery.
 </div>
 </section>
 
+<!-- VERSION 5 -->
+<section id="v5">
+<h2>05. Version 5 — Adaptive Sampling Evaluation</h2>
+<p class="muted">Fixed-rate versus adaptive sampling · Synthetic software simulation</p>
+
+<div class="cards">
+<div class="metric"><strong>3600</strong><span>Fixed-rate samples</span></div>
+<div class="metric"><strong>1166.4</strong><span>Mean adaptive samples</span></div>
+<div class="metric"><strong>67.64%</strong><span>Mean sample reduction</span></div>
+<div class="metric"><strong>10</strong><span>Phase-offset tests</span></div>
+<div class="metric"><strong>0</strong><span>Missed events in tested scenarios</span></div>
+<div class="metric"><strong>1.5 s</strong><span>Mean detection delay</span></div>
+</div>
+
+<h3>Fixed-rate and adaptive sampling comparison</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Evaluation metric</th><th>Fixed-rate sampling</th><th>Adaptive sampling</th></tr>
+<tr><td>Sampling strategy</td><td>Constant 1-second interval</td><td>Variable 1, 2, 5 and 10-second intervals</td></tr>
+<tr><td>Reference sample count</td><td>3600</td><td>1166.4 mean across phase tests</td></tr>
+<tr><td>Mean sample reduction</td><td>Baseline</td><td>67.64%</td></tr>
+<tr><td>Missed events</td><td>0 in tested scenarios</td><td>0 in tested scenarios</td></tr>
+<tr><td>False alarms</td><td>0 in tested scenarios</td><td>0 in tested scenarios</td></tr>
+<tr><td>Mean detection delay</td><td>Reference comparison</td><td>1.5 seconds</td></tr>
+<tr><td>Maximum detection delay</td><td>Reference comparison</td><td>9 seconds</td></tr>
+</table>
+</div>
+
+<h3>Adaptive sampling intervals</h3>
+<table>
+<tr><th>Condition</th><th>Sampling interval</th></tr>
+<tr><td>Critical condition: voltage &lt; 45 V, current &gt; 25 A or temperature &gt; 50 °C</td><td>1 second</td></tr>
+<tr><td>Warning condition: voltage &lt; 48 V, current &gt; 20 A or temperature &gt; 40 °C</td><td>2 seconds</td></tr>
+<tr><td>Elevated condition: voltage &lt; 49 V, current &gt; 18 A or temperature &gt; 38 °C</td><td>5 seconds</td></tr>
+<tr><td>Normal condition</td><td>10 seconds</td></tr>
+</table>
+
+<h3>Phase-offset evaluation</h3>
+<p>
+The adaptive sampling experiment was repeated using 10 phase offsets
+against the synthetic Version 4 dataset. The mean adaptive sample count
+was 1166.4, corresponding to a mean reduction of 67.64%.
+</p>
+<table>
+<tr><th>Metric</th><th>Result</th></tr>
+<tr><td>Number of phase-offset tests</td><td>10</td></tr>
+<tr><td>Mean adaptive samples</td><td>1166.4</td></tr>
+<tr><td>Minimum sample reduction</td><td>67.50%</td></tr>
+<tr><td>Maximum sample reduction</td><td>67.73%</td></tr>
+<tr><td>Missed events in tested scenarios</td><td>0</td></tr>
+<tr><td>False alarms in tested scenarios</td><td>0</td></tr>
+<tr><td>Mean detection delay</td><td>1.5 seconds</td></tr>
+<tr><td>Maximum detection delay</td><td>9 seconds</td></tr>
+</table>
+
+<div class="note">
+<strong>Important experimental limitation:</strong>
+Version 5 is a software simulation using synthetic data, not a physical
+battery experiment. The phase-offset tests are variations of the same
+synthetic fault scenarios, not independent battery trials. Reduced sample
+count does not by itself prove reduced energy consumption or sensor power.
+The results do not establish safety, certification or suitability for
+real-world battery management without hardware and real-battery validation.
+</div>
+</section>
+
 <!-- VERSION 1 GRAPHS -->
 <section id="graphs1">
-<h2>05. Version 1 — Graphs</h2>
+<h2>06. Version 1 — Graphs</h2>
 <div class="grid">
 <div class="chart"><img src="v1_voltage.png" alt="Version 1 voltage graph"><p>Voltage</p></div>
 <div class="chart"><img src="v1_current.png" alt="Version 1 current graph"><p>Current</p></div>
@@ -328,7 +366,7 @@ it is not independent validation using a physical battery.
 
 <!-- VERSION 2 GRAPHS -->
 <section id="graphs2">
-<h2>06. Version 2 — Graphs</h2>
+<h2>07. Version 2 — Graphs</h2>
 <div class="grid">
 <div class="chart"><img src="v2_voltage.png" alt="Version 2 voltage graph"><p>Voltage</p></div>
 <div class="chart"><img src="v2_current.png" alt="Version 2 current graph"><p>Current</p></div>
@@ -337,54 +375,51 @@ it is not independent validation using a physical battery.
 <div class="chart"><img src="v2_soh.png" alt="Version 2 SOH graph"><p>SOH</p></div>
 <div class="chart"><img src="v2_risk.png" alt="Version 2 risk graph"><p>Risk score</p></div>
 <div class="chart"><img src="v2_intervals.png" alt="Version 2 intervals graph"><p>Monitoring intervals</p></div>
-
 <div class="chart">
-    <img
-        src="V2_Risk_Score_Graph.png.jpeg"
-        alt="V2 Risk Score Graph"
-        style="width:100%; height:auto; display:block;"
-    >
-    <p>Updated V2 Risk Score Graph</p>
+<img src="V2_Risk_Score_Graph.png.jpeg" alt="V2 Risk Score Graph" style="width:100%;height:auto;display:block;">
+<p>Updated V2 Risk Score Graph</p>
 </div>
 </div>
 </section>
 
 <!-- VERSION 4 GRAPHS -->
 <section id="graphs4">
-<h2>07. Version 4 — Experimental Graphs</h2>
+<h2>08. Version 4 — Experimental Graphs</h2>
 <div class="grid">
-
 <div class="chart">
 <img src="https://raw.githubusercontent.com/Srivalligandham/EV-Battery-Monitoring-Dashboard/main/V4_Filter_RMSE_Comparison.png.jpeg" alt="V4 filter RMSE comparison">
 <p>Filter RMSE comparison</p>
 </div>
-
 <div class="chart">
 <img src="https://raw.githubusercontent.com/Srivalligandham/EV-Battery-Monitoring-Dashboard/main/V4_Noise_Sensitivity.png.jpeg" alt="V4 noise sensitivity">
 <p>Noise sensitivity</p>
 </div>
-
 <div class="chart">
 <img src="https://raw.githubusercontent.com/Srivalligandham/EV-Battery-Monitoring-Dashboard/main/V4_SOC_Comparison.png.jpeg" alt="V4 SOC comparison">
 <p>SOC comparison</p>
 </div>
-
 </div>
 </section>
 
 <!-- VERSION COMPARISON -->
 <section id="comparison">
-<h2>08. Version 1 to Version 4 Comparison</h2>
+<h2>09. Version 1 to Version 5 Comparison</h2>
 <div class="table-wrap">
 <table>
-<tr><th>Feature</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr>
-<tr><td>Samples</td><td>8</td><td>12</td><td>24</td><td>3600</td></tr>
-<tr><td>Filtering</td><td>Not implemented</td><td>Median</td><td>Median</td><td>Raw, centred and causal evaluation</td></tr>
-<tr><td>SOC method</td><td>Voltage-based</td><td>Coulomb counting</td><td>Coulomb counting</td><td>Coulomb counting evaluation</td></tr>
-<tr><td>Risk monitoring</td><td>Basic thresholds</td><td>Risk score</td><td>Adaptive reporting</td><td>Fault performance evaluation</td></tr>
-<tr><td>Execution environment</td><td>Basic simulation</td><td>Software simulation</td><td>QEMU ARM</td><td>Offline Python</td></tr>
-<tr><td>Dataset duration</td><td>8 samples</td><td>12 samples</td><td>24 samples</td><td>1 hour</td></tr>
+<tr><th>Feature</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th><th>V5</th></tr>
+<tr><td>Samples</td><td>8</td><td>12</td><td>24</td><td>3600</td><td>1166.4 mean adaptive samples</td></tr>
+<tr><td>Filtering</td><td>Not implemented</td><td>Median</td><td>Median</td><td>Raw, centred and causal evaluation</td><td>Uses V4 synthetic input</td></tr>
+<tr><td>SOC method</td><td>Voltage-based</td><td>Coulomb counting</td><td>Coulomb counting</td><td>Coulomb counting evaluation</td><td>Sampling comparison</td></tr>
+<tr><td>Risk monitoring</td><td>Basic thresholds</td><td>Risk score</td><td>Adaptive reporting</td><td>Fault performance evaluation</td><td>Adaptive sampling</td></tr>
+<tr><td>Execution environment</td><td>Basic simulation</td><td>Software simulation</td><td>QEMU ARM</td><td>Offline Python</td><td>Offline Python</td></tr>
+<tr><td>Dataset duration</td><td>8 samples</td><td>12 samples</td><td>24 samples</td><td>1 hour</td><td>V4 synthetic dataset</td></tr>
+<tr><td>Main evaluation</td><td>Basic monitoring</td><td>Risk-based reporting</td><td>Embedded firmware</td><td>Filtering and fault metrics</td><td>67.64% mean sample reduction</td></tr>
 </table>
+</div>
+<div class="note">
+All reported results are from simulations or synthetic datasets. Physical
+battery testing, hardware power measurements and safety validation remain
+future work.
 </div>
 </section>
 
@@ -392,7 +427,7 @@ it is not independent validation using a physical battery.
 
 <footer>
 EV Battery Monitoring and Early Fault Detection Research Dashboard<br>
-Versions 1–4 | Experimental Results
+Versions 1–5 | Synthetic and Experimental Results
 </footer>
 
 </body>
