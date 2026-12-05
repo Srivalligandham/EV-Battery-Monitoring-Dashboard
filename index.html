@@ -5,123 +5,148 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EV Battery Monitoring Research Dashboard</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#e5e7eb;font-family:Arial,sans-serif}
+body{margin:0;background:#0b1220;color:#e5e7eb;font-family:Arial,sans-serif;line-height:1.6}
 header{padding:38px 5%;background:linear-gradient(120deg,#14243b,#102e35)}
 header h1{margin:0;font-size:30px;color:#fff}
 header p{color:#a8bacd;letter-spacing:1px}
-nav{position:sticky;top:0;background:#111c2d;padding:14px 5%;z-index:5;display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid #334155}
+nav{position:sticky;top:0;background:#111c2d;padding:14px 5%;z-index:5;display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid #334155}
 nav a{color:#93c5fd;text-decoration:none;font-size:13px}
+nav a:hover{color:#34d399}
 main{max-width:1400px;margin:auto;padding:25px 4%}
 section{margin:30px 0;padding:24px;background:#111c2d;border:1px solid #29384d;border-radius:14px}
 h2{margin-top:0;color:#f8fafc}
-h3{color:#cbd5e1}
+h3{color:#cbd5e1;margin-top:20px}
 .muted{color:#94a3b8;font-size:13px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:18px 0}
 .metric{background:#19283d;border:1px solid #34465e;border-radius:10px;padding:18px}
 .metric strong{display:block;font-size:27px;color:#34d399;margin-bottom:7px}
 .metric span{font-size:12px;color:#aab9ca}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:15px}
 .chart{background:#19283d;border:1px solid #34465e;border-radius:10px;padding:12px;min-width:0}
 .chart img{width:100%;height:auto;display:block;border-radius:6px}
 .chart p{margin:10px 4px 3px;font-size:13px;color:#cbd5e1}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;margin-top:12px}
 th,td{padding:11px 10px;text-align:left;border-bottom:1px solid #334155}
 th{background:#1b2b42;color:#93c5fd}
 tr:hover{background:#1b2b42}
-ul{line-height:1.9}
+ul{line-height:1.9;padding-left:22px}
 .tag{display:inline-block;background:#064e3b;color:#a7f3d0;padding:6px 10px;border-radius:20px;font-size:12px}
+.note{background:#172b2b;border-left:4px solid #34d399;padding:13px;margin-top:15px;border-radius:5px;color:#cbd5e1;font-size:13px}
 footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
-@media(max-width:600px){header h1{font-size:23px}section{padding:15px}}
+@media(max-width:600px){header h1{font-size:23px}section{padding:15px}nav{gap:12px}}
 @media print{body{background:white;color:#111}section{break-inside:avoid;background:white;color:#111;border:1px solid #bbb}nav{display:none}.metric,.chart{background:white;color:#111}.metric strong{color:#047857}}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>EV BATTERY MONITORING SYSTEM</h1>
-<p>VERSION 1 vs VERSION 2 | RESEARCH RESULTS DASHBOARD</p>
-<span class="tag">QEMU FIRMWARE EXECUTION COMPLETED</span>
+<p>VERSION 1 TO VERSION 4 | RESEARCH RESULTS DASHBOARD</p>
+<span class="tag">ARM CORTEX-M4 · QEMU · EXPERIMENTAL EVALUATION</span>
 </header>
 
 <nav>
 <a href="#overview">Overview</a>
-<a href="#v1">Version 1 Output</a>
-<a href="#v2">Version 2 Output</a>
-<a href="#graphs1">Version 1 Graphs</a>
-<a href="#graphs2">Version 2 Graphs</a>
+<a href="#v1">Version 1</a>
+<a href="#v2">Version 2</a>
+<a href="#v3">Version 3</a>
+<a href="#v4">Version 4</a>
+<a href="#graphs1">V1 Graphs</a>
+<a href="#graphs2">V2 Graphs</a>
+<a href="#graphs4">V4 Graphs</a>
 <a href="#comparison">Comparison</a>
-<a href="#conclusion">Conclusion</a>
 </nav>
 
 <main>
 
 <section id="overview">
 <h2>Research Overview</h2>
+<p>
+This dashboard presents the development and experimental evaluation of
+an EV battery monitoring and early fault detection system. Four versions
+were developed to study battery parameter monitoring, state of charge
+calculation, noise filtering, risk assessment and adaptive reporting.
+</p>
+
 <div class="cards">
+<div class="metric"><strong>4</strong><span>Research versions</span></div>
 <div class="metric"><strong>8</strong><span>Version 1 samples</span></div>
 <div class="metric"><strong>12</strong><span>Version 2 samples</span></div>
-<div class="metric"><strong>100 %</strong><span>Version 1 final SOC</span></div>
-<div class="metric"><strong>47 %</strong><span>Version 2 final SOC</span></div>
-<div class="metric"><strong>96 %</strong><span>Version 1 final SOH</span></div>
-<div class="metric"><strong>90 %</strong><span>Version 2 final SOH</span></div>
+<div class="metric"><strong>24</strong><span>Version 3 samples</span></div>
+<div class="metric"><strong>3600</strong><span>Version 4 samples</span></div>
+<div class="metric"><strong>50 Ah</strong><span>Configured battery capacity</span></div>
 </div>
-<p class="muted">Both versions were executed as ARM Cortex-M4 firmware simulations in QEMU. The inputs are predefined simulated battery samples.</p>
+
+<p class="muted">
+V1–V3 use predefined simulated inputs. V3 firmware is executed in QEMU.
+V4 is an offline Python-based synthetic-data evaluation.
+</p>
 </section>
 
 <section id="v1">
-<h2>01. Version 1 — Complete Output</h2>
-<p class="muted">Original adaptive battery health monitoring system · 8 samples</p>
+<h2>01. Version 1 — Basic Battery Monitoring</h2>
+<p class="muted">Basic threshold-based battery monitoring · 8 samples</p>
+
 <div class="cards">
 <div class="metric"><strong>8</strong><span>Total samples</span></div>
-<div class="metric"><strong>100 %</strong><span>Final SOC</span></div>
-<div class="metric"><strong>96 %</strong><span>Final SOH</span></div>
-<div class="metric"><strong>10 / 2</strong><span>Monitoring intervals</span></div>
+<div class="metric"><strong>100%</strong><span>Final SOC</span></div>
+<div class="metric"><strong>96%</strong><span>Configured SOH</span></div>
+<div class="metric"><strong>10 / 2</strong><span>Reporting intervals</span></div>
 </div>
+
 <h3>Sample-by-sample output</h3>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
+<thead><tr>
 <th>Sample</th><th>Time</th><th>Voltage</th><th>Current</th>
-<th>Temp.</th><th>SOC</th><th>SOH</th><th>Warning</th>
-<th>Fault</th><th>Risk</th><th>Interval</th>
-</tr>
-</thead>
+<th>Temp.</th><th>SOC</th><th>SOH</th><th>Warning</th><th>Fault</th><th>Interval</th>
+</tr></thead>
 <tbody>
-<tr><td>1</td><td>0</td><td>48</td><td>12</td><td>32</td><td>53%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>Not calculated</td><td>10</td></tr>
-<tr><td>2</td><td>10</td><td>46</td><td>12</td><td>35</td><td>40%</td><td>96%</td><td>TEMPERATURE RISE DETECTED</td><td>NO FAULT</td><td>Not calculated</td><td>2</td></tr>
-<tr><td>3</td><td>12</td><td>47</td><td>12</td><td>34</td><td>46%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>Not calculated</td><td>10</td></tr>
-<tr><td>4</td><td>22</td><td>46</td><td>12</td><td>65</td><td>40%</td><td>96%</td><td>TEMPERATURE RISE DETECTED</td><td>OVER TEMPERATURE</td><td>Not calculated</td><td>2</td></tr>
-<tr><td>5</td><td>24</td><td>48</td><td>12</td><td>32</td><td>53%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>Not calculated</td><td>10</td></tr>
-<tr><td>6</td><td>34</td><td>30</td><td>12</td><td>32</td><td>0%</td><td>96%</td><td>VOLTAGE DROP DETECTED</td><td>UNDER VOLTAGE</td><td>Not calculated</td><td>2</td></tr>
-<tr><td>7</td><td>36</td><td>48</td><td>30</td><td>32</td><td>53%</td><td>96%</td><td>NO WARNING</td><td>OVER CURRENT</td><td>Not calculated</td><td>2</td></tr>
-<tr><td>8</td><td>38</td><td>60</td><td>12</td><td>32</td><td>100%</td><td>96%</td><td>NO WARNING</td><td>OVER VOLTAGE</td><td>Not calculated</td><td>2</td></tr>
+<tr><td>1</td><td>0</td><td>48</td><td>12</td><td>32</td><td>53%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>10</td></tr>
+<tr><td>2</td><td>10</td><td>46</td><td>12</td><td>35</td><td>40%</td><td>96%</td><td>TEMPERATURE RISE DETECTED</td><td>NO FAULT</td><td>2</td></tr>
+<tr><td>3</td><td>12</td><td>47</td><td>12</td><td>34</td><td>46%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>10</td></tr>
+<tr><td>4</td><td>22</td><td>46</td><td>12</td><td>65</td><td>40%</td><td>96%</td><td>TEMPERATURE RISE DETECTED</td><td>OVER TEMPERATURE</td><td>2</td></tr>
+<tr><td>5</td><td>24</td><td>48</td><td>12</td><td>32</td><td>53%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>10</td></tr>
+<tr><td>6</td><td>34</td><td>30</td><td>12</td><td>32</td><td>0%</td><td>96%</td><td>VOLTAGE DROP DETECTED</td><td>UNDER VOLTAGE</td><td>2</td></tr>
+<tr><td>7</td><td>36</td><td>48</td><td>30</td><td>32</td><td>53%</td><td>96%</td><td>NO WARNING</td><td>OVER CURRENT</td><td>2</td></tr>
+<tr><td>8</td><td>38</td><td>60</td><td>12</td><td>32</td><td>100%</td><td>96%</td><td>NO WARNING</td><td>OVER VOLTAGE</td><td>2</td></tr>
 </tbody>
 </table>
 </div>
+
+<h3>Fault detection thresholds</h3>
+<table>
+<tr><th>Parameter</th><th>Condition</th><th>Fault</th></tr>
+<tr><td>Temperature</td><td>≥ 60 °C</td><td>High temperature</td></tr>
+<tr><td>Voltage</td><td>&lt; 40 V</td><td>Undervoltage</td></tr>
+<tr><td>Current</td><td>&gt; 25 A</td><td>Overcurrent</td></tr>
+<tr><td>Voltage</td><td>&gt; 55 V</td><td>Overvoltage</td></tr>
+</table>
 </section>
 
 <section id="v2">
-<h2>02. Version 2 — Complete Output</h2>
-<p class="muted">Risk-aware and noise-resilient battery monitoring system · 12 samples</p>
+<h2>02. Version 2 — Risk-Based Adaptive Monitoring</h2>
+<p class="muted">Median filtering, Coulomb counting and risk-based reporting · 12 samples</p>
+
 <div class="cards">
 <div class="metric"><strong>12</strong><span>Total samples</span></div>
-<div class="metric"><strong>47 %</strong><span>Final SOC</span></div>
-<div class="metric"><strong>90 %</strong><span>Final SOH</span></div>
-<div class="metric"><strong>10 / 5 / 2 / 1</strong><span>Monitoring intervals</span></div>
+<div class="metric"><strong>47%</strong><span>Final SOC</span></div>
+<div class="metric"><strong>90%</strong><span>Supplied capacity ratio</span></div>
+<div class="metric"><strong>50 Ah</strong><span>Rated capacity</span></div>
 </div>
+
 <h3>Sample-by-sample output</h3>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
+<thead><tr>
 <th>Sample</th><th>Time</th><th>Voltage</th><th>Current</th>
-<th>Temp.</th><th>SOC</th><th>SOH</th><th>Warning</th>
-<th>Fault</th><th>Risk</th><th>Interval</th>
-</tr>
-</thead>
+<th>Temp.</th><th>SOC</th><th>SOH*</th><th>Warning</th><th>Fault</th><th>Risk</th><th>Interval</th>
+</tr></thead>
 <tbody>
 <tr><td>1</td><td>0</td><td>48</td><td>12</td><td>32</td><td>80%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>LOW</td><td>10</td></tr>
 <tr><td>2</td><td>10</td><td>47</td><td>12</td><td>33</td><td>76%</td><td>96%</td><td>NO WARNING</td><td>NO FAULT</td><td>LOW</td><td>10</td></tr>
@@ -138,84 +163,187 @@ footer{text-align:center;color:#64748b;padding:25px;font-size:12px}
 </tbody>
 </table>
 </div>
+
+<h3>Adaptive reporting intervals</h3>
+<table>
+<tr><th>Risk level</th><th>Risk score</th><th>Reporting interval</th></tr>
+<tr><td>Low</td><td>0–1</td><td>10 minutes</td></tr>
+<tr><td>Moderate</td><td>2–3</td><td>5 minutes</td></tr>
+<tr><td>High</td><td>4–5</td><td>2 minutes</td></tr>
+<tr><td>Critical</td><td>≥ 6</td><td>1 minute</td></tr>
+</table>
+
+<ul>
+<li>Median-of-three filtering.</li>
+<li>Coulomb-counting SOC calculation.</li>
+<li>Risk-score-based adaptive reporting.</li>
+<li>Voltage, current and temperature fault detection.</li>
+</ul>
+
+<p class="muted">*The SOH values shown are supplied capacity-ratio values, not independently estimated battery health.</p>
+</section>
+
+<section id="v3">
+<h2>03. Version 3 — Embedded C Implementation Using QEMU</h2>
+<p class="muted">ARM Cortex-M4 MPS2-AN386 firmware execution · 24 samples</p>
+
+<div class="cards">
+<div class="metric"><strong>24</strong><span>Total samples</span></div>
+<div class="metric"><strong>79.790%</strong><span>Final SOC</span></div>
+<div class="metric"><strong>50 Ah</strong><span>Configured capacity</span></div>
+<div class="metric"><strong>1 s</strong><span>Monitoring step</span></div>
+</div>
+
+<h3>Implementation details</h3>
+<table>
+<tr><th>Feature</th><th>Implementation</th></tr>
+<tr><td>Programming language</td><td>Embedded C</td></tr>
+<tr><td>Execution environment</td><td>QEMU</td></tr>
+<tr><td>Target platform</td><td>ARM Cortex-M4 MPS2-AN386</td></tr>
+<tr><td>Monitoring step</td><td>1 second</td></tr>
+<tr><td>Filtering</td><td>Median window of 3</td></tr>
+<tr><td>Reporting intervals</td><td>1, 2, 5 and 10 seconds</td></tr>
+<tr><td>SOC calculation</td><td>Coulomb counting</td></tr>
+<tr><td>SOH estimation</td><td>Not implemented</td></tr>
+</table>
+
+<h3>Key features</h3>
+<ul>
+<li>Embedded C-based battery monitoring.</li>
+<li>QEMU-based ARM Cortex-M4 program execution.</li>
+<li>Fixed-step SOC calculation.</li>
+<li>Median filtering and adaptive reporting.</li>
+<li>Risk-based fault monitoring.</li>
+</ul>
+
+<div class="note">
+The QEMU execution demonstrates firmware operation in a virtual platform.
+It does not represent physical battery or hardware testing.
+</div>
+</section>
+
+<section id="v4">
+<h2>04. Version 4 — Extended Experimental Evaluation</h2>
+<p class="muted">One-hour synthetic dataset · Offline Python evaluation · 3600 samples</p>
+
+<div class="cards">
+<div class="metric"><strong>3600</strong><span>Total samples</span></div>
+<div class="metric"><strong>1 hour</strong><span>Dataset duration</span></div>
+<div class="metric"><strong>1 second</strong><span>Sampling interval</span></div>
+<div class="metric"><strong>80%</strong><span>Initial SOC</span></div>
+</div>
+
+<h3>Dataset configuration</h3>
+<table>
+<tr><th>Condition</th><th>Samples</th></tr>
+<tr><td>Normal condition</td><td>2700</td></tr>
+<tr><td>Undervoltage fault</td><td>300</td></tr>
+<tr><td>Overcurrent fault</td><td>300</td></tr>
+<tr><td>High-temperature fault</td><td>300</td></tr>
+<tr><th>Total</th><th>3600</th></tr>
+</table>
+
+<h3>Filtering performance — RMSE</h3>
+<table>
+<tr><th>Parameter</th><th>Raw RMSE</th><th>Centred median RMSE</th><th>Causal median RMSE</th></tr>
+<tr><td>Voltage (V)</td><td>0.25015</td><td>0.16934</td><td>0.29286</td></tr>
+<tr><td>Current (A)</td><td>0.20163</td><td>0.13280</td><td>0.42495</td></tr>
+<tr><td>Temperature (°C)</td><td>0.30202</td><td>0.20435</td><td>0.83920</td></tr>
+</table>
+
+<div class="note">
+Centred median filtering uses future samples and is intended for offline
+analysis. Causal median filtering uses current and previous samples and
+is suitable for real-time processing, although it can introduce transition delay.
+</div>
+
+<h3>Fault detection performance</h3>
+<table>
+<tr><th>Method</th><th>True positives</th><th>False positives</th><th>False negatives</th><th>Detection delay</th></tr>
+<tr><td>Raw data</td><td>300</td><td>0</td><td>0</td><td>0 s</td></tr>
+<tr><td>Causal filtered data</td><td>299</td><td>1</td><td>1</td><td>1 s</td></tr>
+</table>
+
+<h3>SOC estimation results</h3>
+<table>
+<tr><th>Evaluation metric</th><th>Result</th></tr>
+<tr><td>Reference final SOC</td><td>53.185900%</td></tr>
+<tr><td>Estimated final SOC</td><td>53.181769%</td></tr>
+<tr><td>SOC RMSE</td><td>0.002869 percentage points</td></tr>
+<tr><td>SOC MAE</td><td>0.002354 percentage points</td></tr>
+<tr><td>Maximum absolute error</td><td>0.006812 percentage points</td></tr>
+</table>
+
+<div class="note">
+Version 4 uses synthetic data and offline Python experiments. The SOC
+comparison uses simulated reference current and noisy measured current;
+it is not independent validation using a physical battery.
+</div>
 </section>
 
 <section id="graphs1">
-<h2>03. Version 1 — Graphs of All Samples</h2>
+<h2>05. Version 1 — Graphs</h2>
 <div class="grid">
-<div class="chart"><img src="v1_voltage.png" alt="Voltage"><p>Voltage</p></div>
-<div class="chart"><img src="v1_current.png" alt="Current"><p>Current</p></div>
-<div class="chart"><img src="v1_temperature.png" alt="Temperature"><p>Temperature</p></div>
-<div class="chart"><img src="v1_soc.png" alt="SOC"><p>SOC</p></div>
-<div class="chart"><img src="v1_soh.png" alt="SOH"><p>SOH</p></div>
+<div class="chart"><img src="v1_voltage.png" alt="Version 1 voltage graph"><p>Voltage</p></div>
+<div class="chart"><img src="v1_current.png" alt="Version 1 current graph"><p>Current</p></div>
+<div class="chart"><img src="v1_temperature.png" alt="Version 1 temperature graph"><p>Temperature</p></div>
+<div class="chart"><img src="v1_soc.png" alt="Version 1 SOC graph"><p>SOC</p></div>
+<div class="chart"><img src="v1_soh.png" alt="Version 1 SOH graph"><p>SOH</p></div>
 </div>
 </section>
 
 <section id="graphs2">
-<h2>04. Version 2 — Graphs of All Samples</h2>
+<h2>06. Version 2 — Graphs</h2>
 <div class="grid">
-<div class="chart"><img src="v2_voltage.png" alt="Voltage"><p>Voltage</p></div>
-<div class="chart"><img src="v2_current.png" alt="Current"><p>Current</p></div>
-<div class="chart"><img src="v2_temperature.png" alt="Temperature"><p>Temperature</p></div>
-<div class="chart"><img src="v2_soc.png" alt="SOC"><p>SOC</p></div>
-<div class="chart"><img src="v2_soh.png" alt="SOH"><p>SOH</p></div>
-<div class="chart"><img src="v2_risk.png" alt="Risk score"><p>Risk score</p></div>
-<div class="chart"><img src="v2_intervals.png" alt="Monitoring interval"><p>Monitoring interval</p></div>
+<div class="chart"><img src="v2_voltage.png" alt="Version 2 voltage graph"><p>Voltage</p></div>
+<div class="chart"><img src="v2_current.png" alt="Version 2 current graph"><p>Current</p></div>
+<div class="chart"><img src="v2_temperature.png" alt="Version 2 temperature graph"><p>Temperature</p></div>
+<div class="chart"><img src="v2_soc.png" alt="Version 2 SOC graph"><p>SOC</p></div>
+<div class="chart"><img src="v2_soh.png" alt="Version 2 SOH graph"><p>SOH</p></div>
+<div class="chart"><img src="v2_risk.png" alt="Version 2 risk graph"><p>Risk score</p></div>
+<div class="chart"><img src="v2_intervals.png" alt="Version 2 intervals graph"><p>Monitoring intervals</p></div>
+</div>
+</section>
+
+<section id="graphs4">
+<h2>07. Version 4 — Experimental Graphs</h2>
+<div class="grid">
+<div class="chart">
+<img src="V4_Filter_RMSE_Comparison.png" alt="V4 filter RMSE comparison">
+<p>Filter RMSE comparison</p>
+</div>
+<div class="chart">
+<img src="V4_Noise_Sensitivity.png" alt="V4 noise sensitivity">
+<p>Noise sensitivity</p>
+</div>
+<div class="chart">
+<img src="V4_SOC_Comparison.png" alt="V4 SOC comparison">
+<p>SOC comparison</p>
+</div>
 </div>
 </section>
 
 <section id="comparison">
-<h2>05. Version 1 vs Version 2</h2>
+<h2>08. Version 1 to Version 4 Comparison</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Feature</th><th>Version 1</th><th>Version 2</th></tr></thead>
-<tbody>
-<tr><td>Samples</td><td>8</td><td>12</td></tr>
-<tr><td>SOC estimation</td><td>Voltage-based</td><td>Coulomb counting</td></tr>
-<tr><td>SOH estimation</td><td>Fixed 96%</td><td>Capacity-based</td></tr>
-<tr><td>Risk score</td><td>Not implemented</td><td>Implemented</td></tr>
-<tr><td>Risk levels</td><td>Not classified</td><td>Low, Moderate, High, Critical</td></tr>
-<tr><td>Monitoring intervals</td><td>10 and 2</td><td>10, 5, 2 and 1</td></tr>
-<tr><td>Median noise filter</td><td>Not implemented</td><td>Implemented in simulation</td></tr>
-<tr><td>Execution platform</td><td>ARM Cortex-M4 / QEMU</td><td>ARM Cortex-M4 / QEMU</td></tr>
-</tbody>
+<tr><th>Feature</th><th>V1</th><th>V2</th><th>V3</th><th>V4</th></tr>
+<tr><td>Samples</td><td>8</td><td>12</td><td>24</td><td>3600</td></tr>
+<tr><td>Filtering</td><td>Not implemented</td><td>Median</td><td>Median</td><td>Raw, centred and causal evaluation</td></tr>
+<tr><td>SOC method</td><td>Voltage-based</td><td>Coulomb counting</td><td>Coulomb counting</td><td>Coulomb counting evaluation</td></tr>
+<tr><td>Risk monitoring</td><td>Basic thresholds</td><td>Risk score</td><td>Adaptive reporting</td><td>Fault performance evaluation</td></tr>
+<tr><td>Execution environment</td><td>Basic simulation</td><td>Software simulation</td><td>QEMU ARM</td><td>Offline Python</td></tr>
+<tr><td>Dataset duration</td><td>8 samples</td><td>12 samples</td><td>24 samples</td><td>1 hour</td></tr>
 </table>
 </div>
-<h3>Comparison graphs</h3>
-<div class="grid">
-<div class="chart"><img src="compare_voltage.png" alt="Voltage comparison"><p>Voltage comparison</p></div>
-<div class="chart"><img src="compare_current.png" alt="Current comparison"><p>Current comparison</p></div>
-<div class="chart"><img src="compare_temperature.png" alt="Temperature comparison"><p>Temperature comparison</p></div>
-<div class="chart"><img src="compare_soc.png" alt="SOC comparison"><p>SOC comparison</p></div>
-<div class="chart"><img src="compare_soh.png" alt="SOH comparison"><p>SOH comparison</p></div>
-</div>
-</section>
-
-<section id="conclusion">
-<h2>06. Conclusion</h2>
-<p>
-The Version 1 battery monitoring system successfully monitors battery
-voltage, current, temperature, SOC and SOH using ARM Cortex-M4 firmware
-in QEMU.
-</p>
-<p>
-Version 2 improves the monitoring approach by introducing Coulomb
-counting for SOC estimation, capacity-based SOH estimation, median-of-three
-noise filtering, numerical risk scoring and four-level risk classification.
-It also uses adaptive monitoring intervals based on the calculated risk.
-</p>
-<p>
-The simulation results demonstrate the additional monitoring features
-implemented in Version 2. All results are based on predefined simulated
-battery samples executed in QEMU.
-</p>
-<p>
-<strong>Overall:</strong> Version 2 provides a more detailed and
-risk-aware battery monitoring approach compared with Version 1.
-</p>
 </section>
 
 </main>
-<footer>EV Battery Monitoring Research Dashboard · Generated from project output files</footer>
+
+<footer>
+EV Battery Monitoring and Early Fault Detection Research Dashboard<br>
+Versions 1–4 | Experimental Results
+</footer>
+
 </body>
 </html>
