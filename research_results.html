@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Battery Monitoring – V3 & V4 Results</title>
+<style>
+:root{--ink:#18212f;--muted:#5b6677;--line:#dce2ea;--bg:#f4f7fb;--card:#fff;--accent:#1e5aa8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+header{background:#14243a;color:#fff;padding:34px 6%;}header h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#d8e3f1;max-width:850px}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.notice{background:#fff7e6;border:1px solid #ead6a6;border-radius:10px;padding:14px 16px;margin-bottom:20px;color:#5b481e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #14243a0a}
+.kicker{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}.value{font-size:27px;font-weight:700;margin:5px 0}.sub{color:var(--muted);font-size:13px}
+section{margin:26px 0}h2{font-size:22px;margin:0 0 12px}h3{font-size:17px;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:#edf2f8}tr:last-child td{border-bottom:0}
+.bar{height:12px;background:#e8edf4;border-radius:20px;overflow:hidden;margin:6px 0 12px}.bar span{display:block;height:100%;background:#3477bd}
+.small{font-size:13px;color:var(--muted)}footer{padding:22px 6%;color:var(--muted);text-align:center}
+@media(max-width:600px){th,td{padding:8px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+<h1>EV Battery Monitoring – Research Results</h1>
+<p>ARM Cortex-M4 software prototype for a 48 V-class light-electric-vehicle monitoring context. This page summarises the separate V3 firmware and V4 offline experiments.</p>
+</header>
+<main>
+<div class="notice"><strong>Research data notice:</strong> All displayed test inputs are synthetic. No physical battery, sensor or target development board was used. V4 is offline Python analysis and was not executed as a 3,600-sample QEMU firmware run. These results are not safety certification or real-battery validation.</div>
+<section>
+<h2>At a glance</h2>
+<div class="grid">
+<div class="card"><div class="kicker">V3 firmware samples</div><div class="value">24</div><div class="sub">Embedded C in QEMU mps2-an386</div></div>
+<div class="card"><div class="kicker">V3 monitoring step</div><div class="value">1 second</div><div class="sub">Fixed monitoring step</div></div>
+<div class="card"><div class="kicker">Adaptive reporting</div><div class="value">1 / 2 / 5 / 10 s</div><div class="sub">Heuristic reporting intervals</div></div>
+<div class="card"><div class="kicker">V4 offline dataset</div><div class="value">3,600</div><div class="sub">One-hour synthetic dataset at 1 Hz</div></div>
+</div>
+</section>
+<section>
+<h2>V4 causal median-filter evaluation</h2>
+<p class="small">RMSE on selected stable portions at nominal noise level. Lower is better.</p>
+<table>
+<thead><tr><th>Signal</th><th>Raw RMSE</th><th>Causal-filter RMSE</th><th>Approx. reduction</th></tr></thead>
+<tbody>
+<tr><td>Voltage</td><td>0.25390 V</td><td>0.16983 V</td><td>33.1%</td></tr>
+<tr><td>Current</td><td>0.19920 A</td><td>0.13784 A</td><td>30.8%</td></tr>
+<tr><td>Temperature</td><td>0.30049 °C</td><td>0.20429 °C</td><td>32.0%</td></tr>
+</tbody></table>
+<div class="card" style="margin-top:14px">
+<h3>Relative RMSE reduction</h3>
+<div class="small">Voltage · 33.1%</div><div class="bar"><span style="width:33.1%"></span></div>
+<div class="small">Current · 30.8%</div><div class="bar"><span style="width:30.8%"></span></div>
+<div class="small">Temperature · 32.0%</div><div class="bar"><span style="width:32%"></span></div>
+</div>
+<p class="small">The causal filter uses the current sample and two preceding samples. It introduced approximately 1 s delay at injected fault transitions. A centred filter uses future samples and is not suitable for real-time causal processing.</p>
+</section>
+<section>
+<h2>V4 threshold-based fault flags</h2>
+<table>
+<thead><tr><th>Detector</th><th>TP per fault class</th><th>FP</th><th>FN</th><th>Transition delay</th></tr></thead>
+<tbody>
+<tr><td>Raw threshold detector</td><td>300</td><td>0</td><td>0</td><td>0 s</td></tr>
+<tr><td>Causal-filtered detector</td><td>299</td><td>1</td><td>1</td><td>1 s</td></tr>
+</tbody></table>
+<p class="small">Three injected fault classes: undervoltage, overcurrent and high temperature. The injected values were deliberately selected to cross the configured thresholds; these figures are not field sensitivity or a validated false-alarm rate.</p>
+</section>
+<section>
+<h2>V4 SOC integration consistency</h2>
+<div class="grid">
+<div class="card"><div class="kicker">Reference final SOC</div><div class="value">53.185900%</div></div>
+<div class="card"><div class="kicker">Measured-current final SOC</div><div class="value">53.181769%</div></div>
+<div class="card"><div class="kicker">SOC RMSE</div><div class="value">0.002869 pp</div></div>
+<div class="card"><div class="kicker">Maximum absolute error</div><div class="value">0.006812 pp</div></div>
+</div>
+<p class="small">Both traces use the same 1 s Coulomb-counting equation, initial SOC (80%) and nominal capacity (50 Ah). This is a synthetic consistency comparison, not independent validation of absolute SOC accuracy.</p>
+</section>
+<section>
+<h2>Interpretation and limitations</h2>
+<ul>
+<li>V3 verifies the firmware workflow and heuristic reporting behaviour in QEMU; QEMU does not establish physical target timing.</li>
+<li>V4 is a separate offline Python experiment using generated synthetic data.</li>
+<li>No SOH estimator, physical battery validation, energy-saving measurement or functional-safety compliance is claimed.</li>
+<li>Fast hardware protection must operate independently of adaptive reporting and filtered telemetry.</li>
+</ul>
+</section>
+</main>
+<footer>EV Battery Monitoring Research Prototype · Synthetic software evaluation only</footer>
+</body>
+</html>
